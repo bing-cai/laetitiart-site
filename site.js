@@ -86,8 +86,11 @@
 
   // ---------------------------------------------------------------- drawer
   var drawer = $("[data-drawer]"), backdrop = $(".drawer-backdrop"), lastFocus;
+  // modal: everything behind the drawer is inert while it is open
+  function setInert(on) { $$("body > header, body > main, body > footer, .skip").forEach(function (el) { el.inert = on; }); }
   function openDrawer() {
     lastFocus = document.activeElement;
+    setInert(true);
     backdrop.hidden = false;
     requestAnimationFrame(function () { backdrop.classList.add("open"); drawer.classList.add("open"); });
     drawer.setAttribute("aria-hidden", "false");
@@ -97,6 +100,7 @@
   function closeDrawer() {
     drawer.classList.remove("open"); backdrop.classList.remove("open");
     drawer.setAttribute("aria-hidden", "true");
+    setInert(false);
     document.body.classList.remove("no-scroll");
     setTimeout(function () { backdrop.hidden = true; }, 300);
     lastFocus && lastFocus.focus && lastFocus.focus();

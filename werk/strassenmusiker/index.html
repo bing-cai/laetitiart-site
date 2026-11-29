@@ -9,9 +9,18 @@
 <meta property="og:type" content="website">
 <meta property="og:title" content="Straßenmusiker · laetitiart">
 <meta property="og:description" content="Straßenmusiker von laetitiart. Druck in 6 Formaten ab 18 €.">
-<meta property="og:image" content="https://laetitiart.com/img/strassenmusiker-6d9b5219-og.jpg">
+<meta property="og:url" content="https://laetitiart.com/werk/strassenmusiker/">
+<meta property="og:site_name" content="laetitiart">
+<meta property="og:locale" content="de_DE">
+<meta property="og:image" content="https://laetitiart.com/og/strassenmusiker-0735c14d6d.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Straßenmusiker · laetitiart">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#FDFDFB">
-<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" href="/icon-192.png" type="image/png" sizes="192x192">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
 <link rel="preload" href="/fonts/bricolage-grotesque-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/site.css">
 <script type="application/ld+json">{"@context": "https://schema.org", "@type": "VisualArtwork", "name": "Straßenmusiker", "creator": {"@type": "Person", "name": "laetitiart"}, "image": "https://laetitiart.com/img/strassenmusiker-6d9b5219-og.jpg", "artform": "Drawing", "url": "https://laetitiart.com/werk/strassenmusiker/", "dateCreated": "2026", "offers": [{"@type": "Offer", "priceCurrency": "EUR", "price": 18, "name": "20 × 20 cm", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "priceCurrency": "EUR", "price": 22, "name": "30 × 30 cm", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "priceCurrency": "EUR", "price": 26, "name": "40 × 40 cm", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "priceCurrency": "EUR", "price": 30, "name": "50 × 50 cm", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "priceCurrency": "EUR", "price": 35, "name": "60 × 60 cm", "availability": "https://schema.org/InStock"}, {"@type": "Offer", "priceCurrency": "EUR", "price": 40, "name": "70 × 70 cm", "availability": "https://schema.org/InStock"}]}</script>
@@ -37,7 +46,7 @@
 </svg>
 <a class="skip" href="#main">Zum Inhalt</a>
 <header class="site-header">
-  <a class="wordmark" href="/" aria-label="laetitiart, Startseite">laetitiart</a>
+  <a class="wordmark" href="/" aria-label="laetitiart, Startseite"><img class="mark" src="/logo-mark.webp" alt="" width="34" height="34">laetitiart</a>
   <nav class="nav" id="nav" aria-label="Hauptnavigation"><a href="/skizzen/">Skizzen</a><a href="/bilder-auf-leinwand/">Bilder auf Leinwand</a><a href="/auftragsarbeiten/">Auftrag</a><a href="/ueber/">Über</a><a href="/kontakt/">Kontakt</a></nav>
   <div class="header-actions">
     <button class="cart-toggle" type="button" data-cart-open aria-label="Warenkorb öffnen"><span class="cart-word">Korb</span> <span class="cart-count" data-cart-count>0</span></button>
@@ -98,8 +107,8 @@
 </footer>
 
 <div class="drawer-backdrop" data-cart-close hidden></div>
-<aside class="drawer" aria-label="Warenkorb" aria-hidden="true" data-drawer>
-  <div class="drawer-head"><h2>Warenkorb</h2><button type="button" class="text-btn" data-cart-close>Schließen</button></div>
+<aside class="drawer" role="dialog" aria-modal="true" aria-labelledby="drawer-title" aria-hidden="true" data-drawer>
+  <div class="drawer-head"><h2 id="drawer-title">Warenkorb</h2><button type="button" class="text-btn" data-cart-close>Schließen</button></div>
   <div class="drawer-body" data-cart-items></div>
   <div class="drawer-foot" data-cart-foot>
     <div class="row"><span>Zwischensumme</span><strong data-cart-subtotal>0 €</strong></div>
@@ -108,7 +117,6 @@
     <p class="small mail-note">Öffnet dein E-Mail-Programm mit deiner Bestellung an Laetitia.</p>
   </div>
 </aside>
-<div class="toast" data-toast role="status" aria-live="polite"></div>
 <script src="/site.js" defer></script>
 </body>
 </html>

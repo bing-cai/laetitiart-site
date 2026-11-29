@@ -29,13 +29,15 @@
   --pt: clamp(28px, 4.5vw, 64px);          /* field inner padding, top */
   --ease-out: cubic-bezier(.16, 1, .3, 1);
   --shadow-sheet: 0 1px 2px rgba(30, 27, 58, .18), 0 14px 26px -12px rgba(30, 27, 58, .5);
+  --shadow-mark: 0 1px 1px rgba(30, 27, 58, .2), 0 6px 10px -5px rgba(30, 27, 58, .55);
+  --shadow-drawer: -24px 0 60px -30px rgba(30, 27, 58, .5);
   --shadow-lift: 0 2px 4px rgba(30, 27, 58, .16), 0 26px 40px -16px rgba(30, 27, 58, .55);
   --header-h: 68px;
 }
 
 *, *::before, *::after { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scrollbar-color: var(--ink) var(--paper); }
-body { margin: 0; background: var(--paper); color: var(--ink); font: 400 17px/1.55 var(--text); -webkit-font-smoothing: antialiased; caret-color: var(--vermilion); }
+body { margin: 0; background: var(--paper); color: var(--ink); font: 500 17px/1.55 var(--text); -webkit-font-smoothing: antialiased; caret-color: var(--vermilion); }
 ::selection { background: var(--lemon); color: var(--ink); }
 img { display: block; max-width: 100%; height: auto; }
 a { color: inherit; text-decoration-thickness: 2px; text-underline-offset: 4px; }
@@ -48,7 +50,8 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 .skip:focus { left: 16px; top: 16px; z-index: 100; background: var(--ink); color: var(--paper); padding: 8px 12px; }
 .visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
 .small { font-size: 14px; }
-.lede { font-size: clamp(18px, 1.5vw, 21px); line-height: 1.5; max-width: 34em; }
+p, dd, li, .lede { text-wrap: pretty; }
+.lede { font-size: clamp(19px, 1.55vw, 22px); line-height: 1.5; font-weight: 500; max-width: 34em; }
 
 /* ---------------------------------------------------------------- lettering: her crayon caps */
 .lettering {
@@ -71,6 +74,8 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 
 .field {
   --bleed: 110px;
+  --veil-w: color-mix(in srgb, var(--wall) 40%, transparent);
+  --veil-t: color-mix(in srgb, var(--table) 40%, transparent);
   position: relative; isolation: isolate;
   display: grid; grid-template-columns: minmax(0, 1fr); align-content: start;
   margin: 0 var(--m) var(--m);
@@ -79,14 +84,16 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 /* table: the whole field */
 .field::after {
   content: ""; position: absolute; inset: 0; z-index: -2;
-  background: var(--table) url(texture/crayon-grain.webp) 280px 140px / 560px auto; background-blend-mode: soft-light;
+  background: linear-gradient(var(--veil-t), var(--veil-t)), var(--table) url(texture/crayon-grain.webp) 280px 140px / 560px auto;
+  background-blend-mode: normal, soft-light;
   filter: url(#crayon-2);
 }
 /* wall: behind the first row, bleeding into the next so works straddle the edge */
 .field::before {
   content: ""; position: absolute; z-index: -1; grid-area: 1 / 1 / 2 / 2;
   top: calc(-1 * var(--pt)); left: calc(-1 * var(--px)); right: calc(-1 * var(--px)); bottom: calc(-1 * var(--bleed));
-  background: var(--wall) url(texture/crayon-grain.webp) 0 0 / 560px auto; background-blend-mode: soft-light;
+  background: linear-gradient(var(--veil-w), var(--veil-w)), var(--wall) url(texture/crayon-grain.webp) 0 0 / 560px auto;
+  background-blend-mode: normal, soft-light;
   filter: url(#crayon);
 }
 .field-head { margin-bottom: clamp(36px, 5vw, 64px); }
@@ -142,7 +149,10 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
   display: flex; align-items: center; justify-content: space-between; gap: 24px;
   padding: 0 calc(var(--m) + clamp(10px, 2vw, 28px)); background: var(--paper);
 }
-.wordmark { font: 800 26px/1 var(--display); text-transform: uppercase; letter-spacing: -0.01em; color: var(--vermilion); text-decoration: none; }
+.wordmark { font: 800 26px/1 var(--display); text-transform: uppercase; letter-spacing: -0.01em; color: var(--vermilion); text-decoration: none; display: inline-flex; align-items: center; gap: 12px; }
+/* the logo mark: a crop of "Galopp" as a tiny tilted sheet, like the works on the table */
+.wordmark .mark { width: 34px; height: 34px; padding: 2px; background: var(--paper); box-shadow: var(--shadow-mark); transform: rotate(-5deg); transition: transform .45s var(--ease-out); }
+.wordmark:hover .mark { transform: rotate(4deg) scale(1.08); }
 .nav { display: flex; gap: clamp(14px, 2vw, 30px); }
 .nav a, .footer-links a { position: relative; z-index: 0; font: 700 15px/1 var(--display); text-transform: uppercase; letter-spacing: .04em; text-decoration: none; padding: 9px 4px; }
 .nav a::before, .footer-links a::before { content: ""; position: absolute; inset: 4px -4px; z-index: -1; border-radius: 999px; background: var(--lemon); filter: url(#crayon-pill); transform: scaleX(0); transform-origin: left; transition: transform .45s var(--ease-out); }
@@ -154,7 +164,7 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 .cart-count.has-items { background: var(--vermilion); }
 .cart-count.bump { animation: bump .5s var(--ease-out); }
 @keyframes bump { 30% { transform: scale(1.35) rotate(-8deg); } }
-.menu-toggle { display: none; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; font: 700 14px/1 var(--display); text-transform: uppercase; }
+.menu-toggle { display: none; position: relative; background: none; border: 2px solid var(--ink); border-radius: 999px; padding: 7px 14px; cursor: pointer; font: 700 14px/1 var(--display); text-transform: uppercase; }
 
 /* ---------------------------------------------------------------- home: header set on the wall */
 .home .site-header { background: transparent; transition: background-color .3s; }
@@ -165,7 +175,7 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 /* ---------------------------------------------------------------- home: hero */
 .hero { --bleed: 0px; min-height: calc(100svh - var(--header-h) - var(--m)); grid-template-rows: auto 1fr; }
 .hero-title { grid-row: 1; color: var(--vermilion); font-size: clamp(84px, 11.6vw, 184px); line-height: .84; max-width: 50%; padding-bottom: clamp(40px, 5vw, 80px); }
-.hero-title span { display: block; }
+.hero-title span { display: block; width: fit-content; }
 .hero-title span:nth-child(2) { padding-left: .62em; }
 .hero-copy { grid-row: 2; align-self: end; max-width: min(460px, 44%); padding-top: 28px; }
 .hero-copy .lede { margin-bottom: 26px; }
@@ -206,7 +216,9 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 
 /* ---------------------------------------------------------------- listing pages */
 .listing { --bleed: 90px; }
-.split-field { --bleed: -38%; }
+.split-field { --bleed: -24%; }
+.split-field .commission { align-items: start; }
+.split-field .commission-copy { padding-top: clamp(8px, 3vw, 48px); }
 .listing-head { max-width: 900px; }
 
 /* ---------------------------------------------------------------- work page */
@@ -239,7 +251,7 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 .size input:checked + .size-square { border: 3px solid var(--paper); background: var(--art) center / cover; box-shadow: var(--shadow-sheet); transform: rotate(-3deg); }
 .size input:focus-visible + .size-square { outline: 3px solid var(--ink); outline-offset: 4px; }
 .size-cm { font: 800 15px/1 var(--display); }
-.size-price { font-size: 12px; font-weight: 600; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.size-price { font-size: 13px; font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
 .size input:checked ~ .size-cm { text-decoration: underline; text-decoration-thickness: 3px; text-underline-offset: 4px; }
 
 .specs { margin: 28px 0 0; font-size: 15px; }
@@ -274,7 +286,7 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 /* ---------------------------------------------------------------- cart drawer */
 .drawer-backdrop { position: fixed; inset: 0; z-index: 40; background: color-mix(in srgb, var(--ink) 40%, transparent); opacity: 0; transition: opacity .3s var(--ease-out); }
 .drawer-backdrop.open { opacity: 1; }
-.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--paper); transform: translateX(104%); visibility: hidden; transition: transform .5s var(--ease-out), visibility 0s .5s; box-shadow: -24px 0 60px -30px rgba(30, 27, 58, .5); }
+.drawer { position: fixed; top: 0; right: 0; bottom: 0; z-index: 50; width: min(440px, 100vw); display: flex; flex-direction: column; background: var(--paper); transform: translateX(104%); visibility: hidden; transition: transform .5s var(--ease-out), visibility 0s .5s; box-shadow: var(--shadow-drawer); }
 .drawer.open { transform: none; visibility: visible; transition: transform .5s var(--ease-out); }
 .drawer-head { display: flex; justify-content: space-between; align-items: center; padding: 22px 24px 16px; }
 .drawer-head h2 { font: 800 38px/1 var(--display); text-transform: uppercase; color: var(--vermilion); filter: url(#crayon-type); }
@@ -286,6 +298,9 @@ h1, h2, h3 { margin: 0; font-weight: 800; }
 .line h3 { font: 700 19px/1.15 var(--display); }
 .line p { margin: 3px 0 0; font-size: 14px; }
 .line-price { font-weight: 700; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.qty button, .remove, .crumb { position: relative; }
+.menu-toggle::after, .qty button::after, .remove::after, .crumb::after { content: ""; position: absolute; inset: -8px -6px; }
+.crumb::after { inset: -15px -6px; }
 .qty { display: inline-flex; align-items: center; margin-top: 10px; border: 2px solid var(--ink); border-radius: 999px; }
 .qty button { width: 32px; height: 30px; background: none; border: 0; cursor: pointer; font: 700 16px var(--text); }
 .qty span { min-width: 22px; text-align: center; font-size: 14px; font-weight: 700; }
@@ -304,6 +319,11 @@ body.no-scroll { overflow: hidden; }
   .nav { gap: 12px; }
 }
 @media (max-width: 900px) {
+  /* stacked: the art straddles the edge, the copy sits wholly on the table */
+  .split-field { --bleed: -26%; }
+  .split-field .commission { display: contents; }
+  .split-field .commission-art { grid-row: 1; }
+  .split-field .commission-copy { grid-row: 2; padding-top: 36px; }
   :root { --header-h: 60px; }
   .menu-toggle { display: inline-block; }
   .nav { position: fixed; inset: var(--header-h) 0 0 0; isolation: isolate; background: var(--paper); display: none; flex-direction: column; gap: 4px; padding: 28px calc(var(--m) + 22px); }
@@ -343,6 +363,52 @@ body.no-scroll { overflow: hidden; }
   .size { --u: min(1.9px, (100cqi - 60px) / 270); }
   .size-price { font-size: 11.5px; }
 }
+/* ---------------------------------------------------------------- scroll: each field is laid on the table
+   Near a field's top the page glides to it (proximity snap, so long grids still scroll freely).
+   Scroll-linked, not timed: the incoming field slides up out of a slight tilt and settles flat,
+   the one leaving eases back, the sheets on it settle a beat later. Default state is the settled one,
+   so browsers without scroll-driven animations show the finished page. */
+html { scroll-padding-top: var(--header-h); }
+main { overflow-x: clip; }
+
+@media (prefers-reduced-motion: no-preference) {
+  html { scroll-snap-type: y proximity; scroll-behavior: smooth; }
+  main > .field { scroll-snap-align: start; }
+
+  @supports (animation-timeline: view()) {
+    main > .field {
+      transform-origin: 50% 0;
+      animation: field-lay linear both, field-leave linear both;
+      animation-timeline: view(), view();
+      animation-range: entry 0% entry 85%, exit 15% exit 100%;
+    }
+    /* the first field is already on the table when the page opens: it only eases back */
+    main > .field:first-child { animation: field-leave linear both; animation-timeline: view(); animation-range: exit 15% exit 100%; }
+    .table-grid > *, .table-row > *, .commission-art, .detail-art, .menu-card {
+      animation: sheet-settle linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 70%;
+    }
+    .table-grid > :nth-child(4n+2), .table-row > :nth-child(3n+2) { animation-range: entry 8% entry 80%; }
+    .table-grid > :nth-child(4n+3), .table-row > :nth-child(3n+3) { animation-range: entry 16% entry 90%; }
+    .table-grid > :nth-child(4n+4) { animation-range: entry 24% entry 100%; }
+  }
+}
+@keyframes field-lay {
+  from { transform: translateY(9vh) rotate(1.1deg) scale(.965); }
+  to { transform: none; }
+}
+@keyframes field-leave {
+  to { transform: translateY(-2vh) scale(.955); }
+}
+@keyframes sheet-settle {
+  from { translate: 0 64px; rotate: 4deg; opacity: .4; }
+  to { translate: 0 0; rotate: 0deg; opacity: 1; }
+}
+
+/* reduced motion: no snap, no scroll motion, no slides; state changes stay as quick fades */
 @media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation: none !important; transition-duration: .01ms !important; }
+  *, *::before, *::after { transition-property: color, background-color, border-color, box-shadow, opacity, visibility !important; }
+  .drawer { transform: none; opacity: 0; transition: opacity .2s, visibility 0s .2s; }
+  .drawer.open { opacity: 1; transition: opacity .2s; }
 }
